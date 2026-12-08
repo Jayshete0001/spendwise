@@ -58,7 +58,7 @@ function render() {
 // Create or update
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const title = form.title.value.trim(), amount = Number(form.amount.value);
+  const title = form.elements.title.value.trim(), amount = Number(form.amount.value);
   if (!title) return toast("Please enter a title.", "error");
   if (!(amount > 0)) return toast("Amount must be more than zero.", "error");
   if (!form.date.value) return toast("Please choose a date.", "error");
@@ -90,7 +90,7 @@ document.getElementById("list").addEventListener("click", async (e) => {
   if (editId) {
     const t = all.find(x => x.id === editId);
     editingId = t.id; form.type.value = t.type; fillCategories();
-    form.title.value = t.title; form.amount.value = t.amount; form.category.value = t.category_id || "";
+    form.elements.title.value = t.title; form.amount.value = t.amount; form.category.value = t.category_id || "";
     form.date.value = t.transaction_date; form.description.value = t.description || "";
     document.getElementById("form-title").textContent = "Edit transaction";
     form.querySelector("button[type=submit]").textContent = "Update transaction";
