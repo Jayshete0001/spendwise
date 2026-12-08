@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome back · SpendWise</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-wrap"><main class="card auth-card">
+<h1>Welcome back</h1><p class="sub">Log in to your SpendWise account.</p>
+<form id="login-form" novalidate>
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<div class="row"><a href="forgot-password.html">Forgot password?</a><a href="#" onclick="togglePassword('password');return false">Show / hide</a></div>
+<button class="btn" type="submit">Log in</button>
+<div class="row">New here? <a href="signup.html">Create an account</a></div>
+</form>
+<div id="msg" class="msg" role="alert"></div>
+</main></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script>
+</body></html>

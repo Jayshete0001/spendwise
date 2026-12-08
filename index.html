@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · SpendWise</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <strong>SpendWise</strong>
+  <nav aria-label="Main"><a class="active" href="index.html">Dashboard</a><a href="transactions.html">Transactions</a><a href="analytics.html">Analytics</a><a href="budget.html">Budget</a><a href="savings.html">Savings</a><a href="settings.html">Settings</a></nav>
+  <button class="btn ghost" onclick="logout()" style="color:#fff;border-color:#fff">Logout</button>
+</header>
+<main hidden id="app">
+  <h1 id="welcome">Welcome</h1>
+  <p style="color:var(--muted)" id="today"></p>
+  <section class="grid" aria-label="Overview">
+    <div class="card stat"><small>Total balance</small><strong>0.00</strong></div>
+    <div class="card stat"><small>Total income</small><strong style="color:var(--green)">0.00</strong></div>
+    <div class="card stat"><small>Total expenses</small><strong style="color:var(--red)">0.00</strong></div>
+    <div class="card stat"><small>Budget left</small><strong>–</strong></div>
+  </section>
+  <section class="card empty" style="margin-top:20px">
+    <h2>Add your first transaction</h2>
+    <p>Track income and expenses to see your money story here. (Coming in Phase 2.)</p>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script>
+<script>
+// Protected page: check session BEFORE showing anything.
+(async () => {
+  const user = await requireAuth();
+  if (!user) return;
+  const { data: profile } = await db.from("profiles").select("full_name").single(); // RLS returns only my row
+  document.getElementById("welcome").textContent = "Welcome, " + (profile?.full_name || "friend") + " 👋";
+  document.getElementById("today").textContent = new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  document.getElementById("app").hidden = false;
+})();
+</script>
+</body></html>
