@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions · SpendWise</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="nav"></div>
+<main hidden id="app">
+  <section class="card"><h2 id="form-title">Add transaction</h2>
+  <form id="tx-form" novalidate>
+    <div class="form-grid">
+      <div><label for="type">Type</label><select id="type" name="type"><option value="expense">Expense</option><option value="income">Income</option></select></div>
+      <div><label for="title">Title</label><input id="title" name="title" maxlength="80" placeholder="e.g. Lunch"></div>
+      <div><label for="amount">Amount</label><input id="amount" name="amount" type="number" step="0.01" min="0.01" inputmode="decimal"></div>
+      <div><label for="category">Category</label><select id="category" name="category"></select></div>
+      <div><label for="date">Date</label><input id="date" name="date" type="date"></div>
+      <div class="full"><label for="description">Note (optional)</label><input id="description" name="description" maxlength="200"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" type="submit">Save transaction</button><button class="btn ghost" type="button" id="cancel" hidden>Cancel</button></div>
+  </form></section>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search…" aria-label="Search">
+    <select id="f-type" aria-label="Filter by type"><option value="">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+    <select id="sort" aria-label="Sort"><option value="date-desc">Newest first</option><option value="date-asc">Oldest first</option><option value="amt-desc">Highest amount</option><option value="amt-asc">Lowest amount</option></select>
+  </div>
+  <ul class="tx-list" id="list"></ul>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script><script src="js/script.js"></script><script src="js/transactions.js"></script></body></html>
