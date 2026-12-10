@@ -49,3 +49,9 @@ select,textarea{width:100%;padding:12px;border:1px solid #d5dbe8;border-radius:1
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:10px;color:#fff;z-index:9;max-width:90%}
 .toast.success{background:var(--green)}.toast.error{background:var(--red)}
 @media(max-width:600px){.tx{flex-direction:column;align-items:flex-start}}
+/* ---- Phase 3: budget ---- */
+.bar{height:14px;background:#e3e8f4;border-radius:99px;overflow:hidden;margin:12px 0}
+.bar>div{height:100%;width:0;background:var(--green);transition:width .4s,background .3s}
+.bar>div.warn{background:#E5A100}.bar>div.over{background:var(--red)}
+.alert{padding:12px 14px;border-radius:10px;margin-top:12px}
+.alert.warn{background:#fff4d6;color:#7a5600}.alert.over{background:#fdecee;color:#b3303a}
