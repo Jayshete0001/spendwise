@@ -6,8 +6,22 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<div class="auth-wrap"><main class="card auth-card">
-<h1>Welcome back</h1><p class="sub">Log in to your SpendWise account.</p>
+<div class="auth-split">
+<section class="auth-hero">
+  <div class="brand"><span class="logo">S</span>SpendWise</div>
+  <h2 class="hero-h">Know where your money goes.</h2>
+  <p class="hero-p">Track spending, set budgets and reach your savings goals, built for students from every field.</p>
+  <div class="chips"><span>🔒 Private by design</span><span>📊 Smart analytics</span><span>🎯 Savings goals</span></div>
+  <div class="preview" aria-hidden="true">
+    <span class="tag">Sample preview, not real data</span>
+    <div class="big">12,480.00</div><small style="color:#7D8799">Total balance</small>
+    <div class="minibars"><i style="height:40%"></i><i style="height:70%"></i><i style="height:55%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:75%"></i></div>
+    <div class="row2"><span>Pocket money</span><b style="color:#16A36A">+5,000.00</b></div>
+    <div class="row2"><span>Lunch</span><b style="color:#E35B63">−150.00</b></div>
+  </div>
+</section>
+<section class="auth-panel"><main class="auth-card">
+<h1>Welcome back</h1><p class="sub">Log in to see your money at a glance.</p>
 <form id="login-form" novalidate>
 <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required>
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
@@ -16,7 +30,8 @@
 <div class="row">New here? <a href="signup.html">Create an account</a></div>
 </form>
 <div id="msg" class="msg" role="alert"></div>
-</main></div>
+</main></section>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script>
 </body></html>
