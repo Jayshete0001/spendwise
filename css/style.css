@@ -55,3 +55,6 @@ select,textarea{width:100%;padding:12px;border:1px solid #d5dbe8;border-radius:1
 .bar>div.warn{background:#E5A100}.bar>div.over{background:var(--red)}
 .alert{padding:12px 14px;border-radius:10px;margin-top:12px}
 .alert.warn{background:#fff4d6;color:#7a5600}.alert.over{background:#fdecee;color:#b3303a}
+/* ---- Analytics ---- */
+.chart-box{position:relative;height:280px;margin-top:10px}
+.chart-msg{text-align:center;color:var(--muted);padding:60px 10px}

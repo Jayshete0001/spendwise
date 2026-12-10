@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analytics · SpendWise</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="nav"></div>
+<main hidden id="app">
+  <h1>Analytics</h1>
+  <div class="toolbar"><select id="range" aria-label="Date range">
+    <option value="this">This month</option><option value="last">Last month</option>
+    <option value="30">Last 30 days</option><option value="all">All time</option></select></div>
+  <section class="grid">
+    <div class="card stat"><small>Total income</small><strong id="a-income" class="income">–</strong></div>
+    <div class="card stat"><small>Total expenses</small><strong id="a-expense" class="expense">–</strong></div>
+    <div class="card stat"><small>Net savings</small><strong id="a-net">–</strong></div>
+    <div class="card stat"><small>Average daily spending</small><strong id="a-avg">–</strong></div>
+  </section>
+  <section class="grid">
+    <div class="card stat"><small>Highest spending category</small><strong id="a-top" style="font-size:1.1rem">–</strong></div>
+    <div class="card stat"><small>Compared with last month</small><p id="a-compare" style="margin-top:6px"></p></div>
+  </section>
+  <section class="card" style="margin-top:16px"><h2>Where your money goes</h2>
+    <div class="chart-box"><canvas id="cat-chart" role="img" aria-label="Expense breakdown by category"></canvas><p class="chart-msg" id="cat-empty" hidden>No expenses in this period yet.</p></div></section>
+  <section class="card" style="margin-top:16px"><h2>Income vs expenses (last 6 months)</h2>
+    <div class="chart-box"><canvas id="trend-chart" role="img" aria-label="Monthly income and expenses"></canvas><p class="chart-msg" id="trend-empty" hidden>Add transactions to see your trend.</p></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script><script src="js/script.js"></script>
+<script src="js/vendor/chart.umd.js"></script><script src="js/analytics.js"></script>
+</body></html>
