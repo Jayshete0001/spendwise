@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings · SpendWise</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="nav"></div>
+<main hidden id="app">
+  <h1>Savings goals</h1>
+  <section class="card" style="margin-top:16px"><h2 id="goal-title">New savings goal</h2>
+    <form id="goal-form" novalidate><div class="form-grid">
+      <div class="full"><label for="goalname">Goal name</label><input id="goalname" name="goalname" maxlength="60" placeholder="e.g. New laptop"></div>
+      <div><label for="target">Target amount</label><input id="target" name="target" type="number" step="0.01" min="0.01" inputmode="decimal"></div>
+      <div><label for="saved">Saved so far</label><input id="saved" name="saved" type="number" step="0.01" min="0" inputmode="decimal" placeholder="0"></div>
+      <div><label for="targetdate">Target date (optional)</label><input id="targetdate" name="targetdate" type="date"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px"><button class="btn" type="submit">Save goal</button><button class="btn ghost" type="button" id="goal-cancel" hidden>Cancel</button></div></form></section>
+  <ul class="tx-list" id="goals" style="margin-top:16px"></ul>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script><script src="js/script.js"></script><script src="js/savings.js"></script>
+</body></html>
