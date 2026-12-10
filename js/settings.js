@@ -35,10 +35,19 @@ sProfileForm.addEventListener("submit", async (e) => {
 
 sPasswordForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const pw = sPasswordForm.elements.newpw.value;
-  if (pw.length < 8) return toast("Password must be at least 8 characters.", "error");
-  if (pw !== sPasswordForm.elements.confirmpw.value) return toast("Passwords do not match.", "error");
+  const f = sPasswordForm.elements, pw = f.newpw.value;
+  if (!f.oldpw.value) return toast("Enter your current password.", "error");
+  if (pw.length < 8) return toast("New password must be at least 8 characters.", "error");
+  if (pw !== f.confirmpw.value) return toast("New passwords do not match.", "error");
+  if (pw === f.oldpw.value) return toast("New password must be different from the current one.", "error");
+  const btn = sPasswordForm.querySelector("button");
+  btn.disabled = true;
+  // Step 1: prove the user knows the current password by signing in with it.
+  const check = await db.auth.signInWithPassword({ email: sUser.email, password: f.oldpw.value });
+  if (check.error) { btn.disabled = false; return toast("Current password is incorrect.", "error"); }
+  // Step 2: only then set the new password.
   const { error } = await db.auth.updateUser({ password: pw });
+  btn.disabled = false;
   if (error) return toast(error.message, "error");
   sPasswordForm.reset(); toast("Password updated", "success");
 });
