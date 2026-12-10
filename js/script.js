@@ -25,15 +25,43 @@ async function loadProfile() {
   if (error) throw error;
   currentProfile = data;
   document.documentElement.dataset.theme = data.theme; // light or dark
+  updateNavUser();
   return data;
 }
-// Draws the top navigation bar. Add new pages to this list as we build them.
+// Navigation: a sidebar on desktop, a top strip + bottom tab bar on phones.
+// Each page is [file, label, icon drawing]. Add new pages here.
+const NAV_PAGES = [
+  ["index.html", "Dashboard", '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>'],
+  ["transactions.html", "Transactions", '<path d="M7 7h13M16 3l4 4-4 4"/><path d="M17 17H4M8 13l-4 4 4 4"/>'],
+  ["budget.html", "Budget", '<rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>'],
+  ["analytics.html", "Analytics", '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'],
+  ["savings.html", "Savings", '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>'],
+  ["settings.html", "Settings", '<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>']
+];
+const icon = d => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+
 function renderNav(active) {
-  const pages = [["index.html", "Dashboard"], ["transactions.html", "Transactions"], ["budget.html", "Budget"], ["analytics.html", "Analytics"], ["savings.html", "Savings"], ["settings.html", "Settings"]];
+  document.body.classList.add("app");
+  const link = (cls) => NAV_PAGES.map(([h, n, d]) =>
+    `<a class="${cls} ${h === active ? "active" : ""}" href="${h}"${h === active ? ' aria-current="page"' : ""}>${icon(d)}<span>${n}</span></a>`).join("");
   document.getElementById("nav").innerHTML =
-    `<header class="topbar"><strong>SpendWise</strong><nav aria-label="Main">` +
-    pages.map(([h, n]) => `<a href="${h}" class="${h === active ? "active" : ""}">${n}</a>`).join("") +
-    `</nav><button class="btn ghost" onclick="logout()" style="color:#fff;border-color:#fff">Logout</button></header>`;
+    `<aside class="side" aria-label="Main navigation">
+       <div class="brand"><span class="logo">S</span>SpendWise</div>
+       ${link("item")}
+       <a class="add" href="transactions.html">+ Add transaction</a>
+       <div class="user"><span class="avatar nav-avatar">·</span><span class="nm nav-name">Account</span>
+         <button onclick="logout()" title="Logout" aria-label="Logout">${icon('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>')}</button></div>
+     </aside>
+     <header class="mtop"><div class="brand"><span class="logo">S</span>SpendWise</div>
+       <a href="settings.html" class="avatar nav-avatar" aria-label="Settings">·</a></header>
+     <nav class="tabbar" aria-label="Main navigation">${link("tab")}</nav>`;
+  updateNavUser();
+}
+// Fills in the user's name and first letter once the profile has loaded.
+function updateNavUser() {
+  const name = currentProfile?.full_name || "";
+  document.querySelectorAll(".nav-avatar").forEach(el => el.textContent = (name[0] || "·").toUpperCase());
+  document.querySelectorAll(".nav-name").forEach(el => el.textContent = name || "Account");
 }
 
 // ---------- Dashboard ----------
