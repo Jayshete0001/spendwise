@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · SpendWise</title><link rel="stylesheet" href="css/style.css"></head><body>
+<div id="nav"></div>
+<main hidden id="app">
+  <h1>Settings</h1>
+  <section class="card" style="margin-top:16px"><h2>Profile and preferences</h2>
+    <form id="profile-form" novalidate><div class="form-grid">
+      <div><label for="fullname">Full name</label><input id="fullname" name="fullname" maxlength="60"></div>
+      <div><label for="currency">Currency</label><select id="currency" name="currency"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></div>
+      <div><label for="theme">Theme</label><select id="theme" name="theme"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div><label for="dateformat">Date format</label><select id="dateformat" name="dateformat"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+    </div><button class="btn" type="submit" style="margin-top:16px">Save settings</button></form></section>
+  <section class="card" style="margin-top:16px"><h2>Change password</h2>
+    <form id="password-form" novalidate><div class="form-grid">
+      <div><label for="newpw">New password</label><input id="newpw" name="newpw" type="password" autocomplete="new-password"></div>
+      <div><label for="confirmpw">Confirm password</label><input id="confirmpw" name="confirmpw" type="password" autocomplete="new-password"></div>
+    </div><button class="btn" type="submit" style="margin-top:16px">Update password</button></form></section>
+  <section class="card" style="margin-top:16px"><h2>Your data</h2><p style="color:var(--muted)">Download all your transactions as a CSV file.</p>
+    <button class="btn ghost" id="export" type="button" style="margin-top:12px">Export CSV</button></section>
+  <section class="card" style="margin-top:16px"><h2 class="expense">Delete account</h2>
+    <p style="color:var(--muted)">This permanently removes your account and all your data. Type DELETE to confirm.</p>
+    <input id="confirm-del" aria-label="Type DELETE" placeholder="DELETE" style="margin-top:10px">
+    <button class="btn" id="delete" type="button" style="margin-top:12px;background:var(--red)">Delete my account</button></section>
+  <p style="margin-top:16px"><button class="btn ghost" onclick="logout()">Logout</button></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script><script src="js/supabase.js"></script><script src="js/auth.js"></script><script src="js/script.js"></script><script src="js/settings.js"></script>
+</body></html>

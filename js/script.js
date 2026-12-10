@@ -24,11 +24,12 @@ async function loadProfile() {
   const { data, error } = await db.from("profiles").select("*").single(); // RLS: only my row
   if (error) throw error;
   currentProfile = data;
+  document.documentElement.dataset.theme = data.theme; // light or dark
   return data;
 }
 // Draws the top navigation bar. Add new pages to this list as we build them.
 function renderNav(active) {
-  const pages = [["index.html", "Dashboard"], ["transactions.html", "Transactions"], ["budget.html", "Budget"]];
+  const pages = [["index.html", "Dashboard"], ["transactions.html", "Transactions"], ["budget.html", "Budget"], ["settings.html", "Settings"]];
   document.getElementById("nav").innerHTML =
     `<header class="topbar"><strong>SpendWise</strong><nav aria-label="Main">` +
     pages.map(([h, n]) => `<a href="${h}" class="${h === active ? "active" : ""}">${n}</a>`).join("") +
