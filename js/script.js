@@ -37,7 +37,8 @@ function showSplash(name) {
     <div class="sp-name"><b>${letters("Spend", 1.2)}</b><b class="sp-b">${letters("Wise", 1.48)}</b></div>
     <div class="sp-tag">${line}</div>
     <div class="sp-bar"><i></i></div>
-    <div class="sp-load">Preparing your workspace</div></div>`;
+    <div class="sp-load">Preparing your workspace</div>
+    <div style="margin-top:34px;font-size:.78rem;color:#8e9cc7;letter-spacing:1.5px;opacity:0;animation:fadeIn .9s ease 2.2s forwards">Designed &amp; built by Jay</div></div>`;
   document.body.appendChild(s);
   const close = () => s.remove();
   s.addEventListener("click", close);                       // tap to skip
@@ -99,12 +100,13 @@ function renderNav(active) {
     `<aside class="side" aria-label="Main navigation">
        <div class="brand">${brandHtml(34)}</div>
        ${link("item")}
+       <a class="item ${active === "about.html" ? "active" : ""}" href="about.html">${icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h0"/>')}<span>About</span></a>
        <a class="add" href="transactions.html">+ Add transaction</a>
        <div class="user"><span class="avatar nav-avatar">·</span><span class="nm nav-name">Account</span>
          <button onclick="logout()" title="Logout" aria-label="Logout">${icon('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>')}</button></div>
      </aside>
      <header class="mtop"><div class="brand">${brandHtml(34)}</div>
-       <a href="settings.html" class="avatar nav-avatar" aria-label="Settings">·</a></header>
+       <div style="display:flex;align-items:center;gap:14px"><a href="about.html" aria-label="About" style="color:#cfd7ee;display:grid">${icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5h0"/>')}</a><a href="settings.html" class="avatar nav-avatar" aria-label="Settings">·</a></div></header>
      <nav class="tabbar" aria-label="Main navigation">${link("tab")}</nav>`;
   updateNavUser();
 }
