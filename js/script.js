@@ -5,11 +5,11 @@ function logoMark(size, onLight) {
   const body = onLight ? "#101B3D" : "#FFFFFF", flap = onLight ? "#315EED" : "#BFD0FF";
   const clasp = "#315EED", dot = "#FFFFFF", spark = onLight ? "#315EED" : "#8FB0FF";
   return `<svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" width="${Math.round(size * 1.08)}" height="${size}" viewBox="0 0 52 48" role="img" aria-label="SpendWise logo">
-    <path d="M7 17 L30 8 Q35 6.5 35 11 L35 17 Z" fill="${flap}"/>
-    <rect x="3" y="16" width="38" height="26" rx="6" fill="${body}"/>
-    <rect x="29" y="25" width="16" height="11" rx="5.5" fill="${clasp}" stroke="${body}" stroke-width="2"/>
-    <circle cx="36" cy="30.5" r="2.3" fill="${dot}"/>
-    <path d="M44 3 L45.5 7.5 L50 9 L45.5 10.5 L44 15 L42.5 10.5 L38 9 L42.5 7.5 Z" fill="${spark}"/></svg>`;
+    <path class="lp lp-flap" d="M7 17 L30 8 Q35 6.5 35 11 L35 17 Z" fill="${flap}"/>
+    <rect class="lp lp-body" x="3" y="16" width="38" height="26" rx="6" fill="${body}"/>
+    <rect class="lp lp-clasp" x="29" y="25" width="16" height="11" rx="5.5" fill="${clasp}" stroke="${body}" stroke-width="2"/>
+    <circle class="lp lp-dot" cx="36" cy="30.5" r="2.3" fill="${dot}"/>
+    <path class="lp lp-spark" d="M44 3 L45.5 7.5 L50 9 L45.5 10.5 L44 15 L42.5 10.5 L38 9 L42.5 7.5 Z" fill="${spark}"/></svg>`;
 }
 const brandHtml = (size = 34) => logoMark(size) + '<span class="wm">Spend<b>Wise</b></span>';
 
@@ -21,21 +21,33 @@ const brandHtml = (size = 34) => logoMark(size) + '<span class="wm">Spend<b>Wise
   document.head.appendChild(l);
 })();
 
-// Full-screen intro: logo pops in, then everything fades out by itself.
-function showSplash() {
+// Premium intro (about 3.8 seconds): logo assembles, name reveals, loader runs, screen wipes up.
+// "name" is optional: after a login we greet the user by first name.
+function showSplash(name) {
   if (document.getElementById("splash")) return;
   const s = document.createElement("div");
   s.id = "splash"; s.setAttribute("aria-hidden", "true");
-  s.innerHTML = `<div class="splash-in">${logoMark(92)}<div class="splash-name">Spend<b>Wise</b></div><div class="splash-tag">Take control of your money.</div></div>`;
+  // Each letter gets its own delay so the word reveals one letter at a time.
+  const letters = (word, start) => [...word].map((c, i) =>
+    `<span style="animation-delay:${(start + i * 0.055).toFixed(2)}s">${c}</span>`).join("");
+  const first = (name || "").trim().split(" ")[0];
+  const line = first ? "Welcome, " + esc(first) : "Take control of your money";
+  s.innerHTML = `<div class="sp-wrap">
+    <div class="sp-logo"><svg class="sp-ring" viewBox="0 0 150 150"><circle cx="75" cy="75" r="70"/></svg>${logoMark(92)}</div>
+    <div class="sp-name"><b>${letters("Spend", 1.2)}</b><b class="sp-b">${letters("Wise", 1.48)}</b></div>
+    <div class="sp-tag">${line}</div>
+    <div class="sp-bar"><i></i></div>
+    <div class="sp-load">Preparing your workspace</div></div>`;
   document.body.appendChild(s);
   const close = () => s.remove();
-  s.addEventListener("click", close);     // tap to skip
-  setTimeout(close, 2600);
+  s.addEventListener("click", close);                       // tap to skip
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(close, calm ? 1800 : 4000);
 }
 document.querySelectorAll("[data-brand]").forEach(el => (el.innerHTML = brandHtml(34)));
 // Opening of the login page, and the first page after a successful login.
 if (document.getElementById("login-form")) showSplash();
-try { if (sessionStorage.getItem("sw_splash")) { sessionStorage.removeItem("sw_splash"); showSplash(); } } catch (e) {}
+try { const v = sessionStorage.getItem("sw_splash"); if (v) { sessionStorage.removeItem("sw_splash"); showSplash(v === "1" ? "" : v); } } catch (e) {}
 
 // Shared helpers used by every app page + the dashboard logic.
 let currentProfile = null;
