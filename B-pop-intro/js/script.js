@@ -26,7 +26,8 @@ function showSplash() {
   if (document.getElementById("splash")) return;
   const s = document.createElement("div");
   s.id = "splash"; s.setAttribute("aria-hidden", "true");
-  s.innerHTML = `<div class="splash-in">${logoMark(92)}<div class="splash-name">Spend<b>Wise</b></div><div class="splash-tag">Take control of your money.</div></div>`;
+  s.innerHTML = `<div class="splash-in">${logoMark(92)}<div class="splash-name">Spend<b>Wise</b></div><div class="splash-tag">Take control of your money.</div>
+    <div style="margin-top:28px;font-size:.78rem;color:#8e9cc7;letter-spacing:1.5px;opacity:0;animation:rise .6s ease 1.1s forwards">Designed &amp; built by Jay</div></div>`;
   document.body.appendChild(s);
   const close = () => s.remove();
   s.addEventListener("click", close);     // tap to skip

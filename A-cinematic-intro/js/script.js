@@ -37,7 +37,8 @@ function showSplash(name) {
     <div class="sp-name"><b>${letters("Spend", 1.2)}</b><b class="sp-b">${letters("Wise", 1.48)}</b></div>
     <div class="sp-tag">${line}</div>
     <div class="sp-bar"><i></i></div>
-    <div class="sp-load">Preparing your workspace</div></div>`;
+    <div class="sp-load">Preparing your workspace</div>
+    <div style="margin-top:34px;font-size:.78rem;color:#8e9cc7;letter-spacing:1.5px;opacity:0;animation:fadeIn .9s ease 2.2s forwards">Designed &amp; built by Jay</div></div>`;
   document.body.appendChild(s);
   const close = () => s.remove();
   s.addEventListener("click", close);                       // tap to skip
