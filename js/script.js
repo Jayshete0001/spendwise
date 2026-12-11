@@ -1,21 +1,21 @@
 // ---------- Brand: logo, wordmark, favicon and intro splash ----------
 let logoCount = 0;
-// SVG logo: three rising bars (growth) + a green coin dot (money). Unique gradient id per copy.
-function logoMark(size) {
-  const id = "lg" + (logoCount++);
-  return `<svg class="logo-svg" width="${size}" height="${size}" viewBox="0 0 48 48" role="img" aria-label="SpendWise logo">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B86FF"/><stop offset="1" stop-color="#2346D0"/></linearGradient></defs>
-    <rect width="48" height="48" rx="13" fill="url(#${id})"/>
-    <rect x="10.5" y="28" width="7" height="10" rx="3" fill="#fff" opacity=".55"/>
-    <rect x="20.5" y="22" width="7" height="16" rx="3" fill="#fff" opacity=".8"/>
-    <rect x="30.5" y="17" width="7" height="21" rx="3" fill="#fff"/>
-    <circle cx="34" cy="10.5" r="3.6" fill="#16A36A" stroke="#fff" stroke-width="1.6"/></svg>`;
+// SVG logo: a wallet with a clasp and a sparkle. onLight=true gives the navy version for white backgrounds.
+function logoMark(size, onLight) {
+  const body = onLight ? "#101B3D" : "#FFFFFF", flap = onLight ? "#315EED" : "#BFD0FF";
+  const clasp = "#315EED", dot = "#FFFFFF", spark = onLight ? "#315EED" : "#8FB0FF";
+  return `<svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" width="${Math.round(size * 1.08)}" height="${size}" viewBox="0 0 52 48" role="img" aria-label="SpendWise logo">
+    <path d="M7 17 L30 8 Q35 6.5 35 11 L35 17 Z" fill="${flap}"/>
+    <rect x="3" y="16" width="38" height="26" rx="6" fill="${body}"/>
+    <rect x="29" y="25" width="16" height="11" rx="5.5" fill="${clasp}" stroke="${body}" stroke-width="2"/>
+    <circle cx="36" cy="30.5" r="2.3" fill="${dot}"/>
+    <path d="M44 3 L45.5 7.5 L50 9 L45.5 10.5 L44 15 L42.5 10.5 L38 9 L42.5 7.5 Z" fill="${spark}"/></svg>`;
 }
 const brandHtml = (size = 34) => logoMark(size) + '<span class="wm">Spend<b>Wise</b></span>';
 
 // Favicon (the browser tab icon), drawn from the same SVG.
 (function () {
-  const svg = logoMark(48).replace(' width="48" height="48"', "");
+  const svg = logoMark(48, true).replace(/ width="[^"]*" height="[^"]*"/, "");
   const l = document.createElement("link");
   l.rel = "icon"; l.href = "data:image/svg+xml," + encodeURIComponent(svg);
   document.head.appendChild(l);
