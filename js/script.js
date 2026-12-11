@@ -1,3 +1,42 @@
+// ---------- Brand: logo, wordmark, favicon and intro splash ----------
+let logoCount = 0;
+// SVG logo: three rising bars (growth) + a green coin dot (money). Unique gradient id per copy.
+function logoMark(size) {
+  const id = "lg" + (logoCount++);
+  return `<svg class="logo-svg" width="${size}" height="${size}" viewBox="0 0 48 48" role="img" aria-label="SpendWise logo">
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B86FF"/><stop offset="1" stop-color="#2346D0"/></linearGradient></defs>
+    <rect width="48" height="48" rx="13" fill="url(#${id})"/>
+    <rect x="10.5" y="28" width="7" height="10" rx="3" fill="#fff" opacity=".55"/>
+    <rect x="20.5" y="22" width="7" height="16" rx="3" fill="#fff" opacity=".8"/>
+    <rect x="30.5" y="17" width="7" height="21" rx="3" fill="#fff"/>
+    <circle cx="34" cy="10.5" r="3.6" fill="#16A36A" stroke="#fff" stroke-width="1.6"/></svg>`;
+}
+const brandHtml = (size = 34) => logoMark(size) + '<span class="wm">Spend<b>Wise</b></span>';
+
+// Favicon (the browser tab icon), drawn from the same SVG.
+(function () {
+  const svg = logoMark(48).replace(' width="48" height="48"', "");
+  const l = document.createElement("link");
+  l.rel = "icon"; l.href = "data:image/svg+xml," + encodeURIComponent(svg);
+  document.head.appendChild(l);
+})();
+
+// Full-screen intro: logo pops in, then everything fades out by itself.
+function showSplash() {
+  if (document.getElementById("splash")) return;
+  const s = document.createElement("div");
+  s.id = "splash"; s.setAttribute("aria-hidden", "true");
+  s.innerHTML = `<div class="splash-in">${logoMark(92)}<div class="splash-name">Spend<b>Wise</b></div><div class="splash-tag">Take control of your money.</div></div>`;
+  document.body.appendChild(s);
+  const close = () => s.remove();
+  s.addEventListener("click", close);     // tap to skip
+  setTimeout(close, 2600);
+}
+document.querySelectorAll("[data-brand]").forEach(el => (el.innerHTML = brandHtml(34)));
+// Opening of the login page, and the first page after a successful login.
+if (document.getElementById("login-form")) showSplash();
+try { if (sessionStorage.getItem("sw_splash")) { sessionStorage.removeItem("sw_splash"); showSplash(); } } catch (e) {}
+
 // Shared helpers used by every app page + the dashboard logic.
 let currentProfile = null;
 const SYMBOLS = { INR: "₹", USD: "$", EUR: "€", GBP: "£" };
@@ -46,13 +85,13 @@ function renderNav(active) {
     `<a class="${cls} ${h === active ? "active" : ""}" href="${h}"${h === active ? ' aria-current="page"' : ""}>${icon(d)}<span>${n}</span></a>`).join("");
   document.getElementById("nav").innerHTML =
     `<aside class="side" aria-label="Main navigation">
-       <div class="brand"><span class="logo">S</span>SpendWise</div>
+       <div class="brand">${brandHtml(34)}</div>
        ${link("item")}
        <a class="add" href="transactions.html">+ Add transaction</a>
        <div class="user"><span class="avatar nav-avatar">·</span><span class="nm nav-name">Account</span>
          <button onclick="logout()" title="Logout" aria-label="Logout">${icon('<path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/>')}</button></div>
      </aside>
-     <header class="mtop"><div class="brand"><span class="logo">S</span>SpendWise</div>
+     <header class="mtop"><div class="brand">${brandHtml(34)}</div>
        <a href="settings.html" class="avatar nav-avatar" aria-label="Settings">·</a></header>
      <nav class="tabbar" aria-label="Main navigation">${link("tab")}</nav>`;
   updateNavUser();

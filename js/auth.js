@@ -7,6 +7,9 @@ function showMsg(text, type) {
   el.className = "msg " + type; // "error" or "success"
 }
 
+// Tells the next page to play the logo intro.
+function markSplash() { try { sessionStorage.setItem("sw_splash", "1"); } catch (e) {} }
+
 function setLoading(btn, on, label) {
   btn.disabled = on;                       // blocks duplicate submits
   btn.textContent = on ? "Please wait…" : label;
@@ -47,7 +50,7 @@ if (signupForm) signupForm.addEventListener("submit", async (e) => {
   });
   setLoading(btn, false, "Create account");
   if (error) return showMsg(error.message, "error");
-  if (data.session) window.location.href = "index.html";   // email confirmation off
+  if (data.session) { markSplash(); window.location.href = "index.html"; }   // email confirmation off
   else showMsg("Account created! Check your email to verify, then log in.", "success");
 });
 
@@ -61,6 +64,7 @@ if (loginForm) loginForm.addEventListener("submit", async (e) => {
   });
   setLoading(btn, false, "Log in");
   if (error) return showMsg("Login failed: " + error.message, "error");
+  markSplash();
   window.location.href = "index.html";
 });
 
